@@ -41,7 +41,7 @@ AddToggle(string key, OptionTarget target, string label, string tooltip, bool de
 **label**: Shown on the widget in the rules dialog.\
 **tooltip**: Shown when hovering over the widget.\
 **defaultValue**: If the value is this it will not be recorded in the save file. This also serves as the default value if allowedInPreset is false or no default rules exist when a pawn is first given rules.\
-**allowedInPreset**: If set to false it cannot be used in a preset.\
+**allowedInPreset**: If set to false it cannot be used in a preset.
 
 It will then return an OptionHandle which we can use to edit the option later in the code if we want.
 
