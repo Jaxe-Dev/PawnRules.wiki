@@ -10,19 +10,17 @@ Currently the following options can be added:
 
 ### Basic Example
 
-This assumes you have a decent understand of C# and RimWorld modding. To begin with we will need to add the PawnRules.dll as a reference to the project but make sure the dll itself is not included in the mod. HugsLib is not required to make an addon although for the sake of an easy tutorial we'll be creating a ModBase with it and we'll create a link to Pawn Rules in the constructor: 
+This assumes you have a decent understand of C# and RimWorld modding. To begin with we will need to add the PawnRules.dll as a reference to the project but make sure the dll itself is not included in the mod. We'll start by creating a link to Pawn Rules in the constructor (it can be created at a later time although must be before a world has loaded): 
 
 ```C#
-using HugsLib;
 using PawnRules.SDK;
 
 namespace PawnRulesAddonExample
 {
-  public class AddonExample : ModBase
+  [StaticConstructorAtStartup]
+  public static class AddonExample
   {
-    public override string ModIdentifier => "PawnRulesAddonExample";
-    
-    public AddonExample()
+    static AddonExample()
     {
       var pawnRules = new PawnRulesLink();
       // We'll be adding options here
@@ -59,11 +57,15 @@ But really we would want this toggle to do something later so we'll save the han
 ```C#
 public static OptionHandle<bool> ExampleToggle { get; private set; }
 
-public AddonExample()
+static AddonExample()
 {
+  // Preparing Harmony for the next part of this tutorial
+  HarmonyInstance.Create("com.example.addon").PatchAll();
+
+  // PawnRules link and adding our options
   var pawnRules = new PawnRulesLink();
   var toggle = pawnRules.AddToggle("exampleToggle", OptionTarget.Colonist, "Example Toggle", "This is just an example", false);
-  if (toggle != null)
+  if (toggle != null) // We don't really need to check if it's null as we set it up properly but it doesn't hurt
   {
     ExampleToggle = toggle;
   }
@@ -78,7 +80,13 @@ public static class ExamplePatch
 {
   public static void Postfix(Pawn pawn)
   {
-    if (!AddonExample.ExampleToggle.GetValue(pawn)) { return; }
+    if (!AddonExample.ExampleToggle.IsUsedBy(pawn)) // We can use IsUsedBy(Pawn) to check if a given pawn has the option
+    {
+      return;
+    }
+
+    var value = AddonExample.ExampleToggle.GetValue(pawn); // Gets the value of this option for the pawn
+    if (!value) { return; } // Ignore the next part if the toggle is set to false
 
     var rect = new Rect(100f, 100f, 100f, 30f);
     Widgets.DrawBoxSolid(rect, Color.blue);
