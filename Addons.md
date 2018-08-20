@@ -96,3 +96,5 @@ public static class ExamplePatch
 ```
 
 A rather simple example but an example nonetheless of being able to access our option for a given pawn. Pawn Rules will handle all the saving of the variable for the pawn and frees up modders to work on implementing interesting options.
+
+The next tutorial covers [Advanced Addons](advanced).
