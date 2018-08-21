@@ -17,7 +17,7 @@ using PawnRules.SDK;
 
 namespace PawnRulesAddonExample
 {
-  [StaticConstructorAtStartup]
+  [StaticConstructorOnStartup]
   public static class AddonExample
   {
     static AddonExample()
