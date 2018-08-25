@@ -1,1 +1,1 @@
-Tutorial coming soon... for now just look through the classes and their methods in PawnRules.SDK, they are all well documented with xmldoc.
+Tutorial coming eventually... for now just look through the classes and their methods in PawnRules.SDK, they are all well documented with xmldoc.
