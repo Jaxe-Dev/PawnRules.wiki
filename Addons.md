@@ -13,7 +13,7 @@ Currently the following options can be added:
 This assumes you have a decent understand of C# and RimWorld modding. To begin with we will need to add the PawnRules.dll as a reference to the project but make sure the dll itself is not included in the mod. We'll start by creating a link to Pawn Rules in the constructor (it can be created at a later time although must be before a world has loaded): 
 
 ```C#
-using PawnRules.SDK;
+using PawnRules.API;
 
 namespace PawnRulesAddonExample
 {
